@@ -64,7 +64,7 @@ class Cotisation extends BaseController
         }
 
         $id_user = $this->session->get('user_id');
-        $todays  = date("Y-m-d H:i:s");
+        $todays  = date("H:i:s");
 
         $donne = $this->request->getPost();
 
@@ -104,7 +104,8 @@ class Cotisation extends BaseController
                 'errors' => $errors
             ]);
         }
-
+        $date_cotise = $donne['DATE_COTISE'].' '.$todays;
+        // print_r($date_cotise);die;
         // Préparer les données pour insertion
         $dataCotisation = [
             'MEMBRE_ID'          => $donne['MEMBRE_ID'],
@@ -116,7 +117,7 @@ class Cotisation extends BaseController
             'PRESENCE_ID'        => $donne['PRESENCE_ID'],
             'COMMENT'            => $donne['COMMENTAIRE'],
             'FAIT_PAR'           => $id_user,
-            'DATE_ACTION'        => $todays,
+            'DATE_ACTION'        => $date_cotise,
             'STATUT_COTISE'      => 1 // validé par défaut
         ];
 

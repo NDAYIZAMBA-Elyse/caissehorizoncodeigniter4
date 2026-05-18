@@ -1,0 +1,623 @@
+/* Thème Dark (défaut) */
+:root {
+    --bg-primary: hwb(0 0% 100%);
+    --bg-secondary: #111827;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-muted: #999999;
+    --border-color: #404040;
+    --card-bg: #111827;
+    --header-bg: #111827;
+    --sidebar-bg: #111827;
+    --input-bg: #111827;
+    --input-text: #ffffff;
+    --table-header-bg: #111827;
+    --table-border: #404040;
+    --sidebar-brand-bg: #111827;
+    --navbar-brand-wrapper-bg: #111827;
+}
+
+/* Thème Light */
+[data-theme="light"] {
+    --bg-primary: #cdd4e2;
+    --bg-secondary: #f8f9fa;
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+    --card-bg: #ffffff;
+    --header-bg: #ffffff;
+    --sidebar-bg: #f8f9fa;
+    --input-bg: #ffffff;
+    --input-text: #000000;
+    --table-header-bg: #e9ecef;
+    --table-border: #dee2e6;
+    --sidebar-brand-bg: #ffffff;
+    --navbar-brand-wrapper-bg: #ffffff;
+}
+
+/* Application des variables */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Cartes */
+.card {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.card-header {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.card-body {
+    color: var(--text-primary);
+}
+
+/* Tableaux */
+.table {
+    color: var(--text-primary);
+}
+
+.table thead th {
+    background-color: var(--table-header-bg);
+    color: var(--text-primary);
+    border-color: var(--table-border);
+}
+
+.table tbody td {
+    color: var(--text-primary);
+    border-color: var(--table-border);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================ */
+/* FORMULAIRES - INPUT et SELECT identiques */
+/* ============================================ */
+
+/* Règle générale pour tous les champs */
+.form-control,
+.form-select,
+input,
+select,
+textarea {
+    background-color: var(--input-bg) !important;
+    color: var(--input-text) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px;
+    padding: 8px 12px;
+}
+
+/* Focus pour tous les champs */
+.form-control:focus,
+.form-select:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    background-color: var(--input-bg) !important;
+    color: var(--input-text) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: none !important;
+    outline: none;
+}
+
+/* Style spécifique pour select */
+select,
+.form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 32px;
+}
+
+/* Style des options du select */
+select option,
+.form-select option {
+    background-color: var(--input-bg) !important;
+    color: var(--input-text) !important;
+}
+
+/* Flèche du select en mode clair */
+[data-theme="light"] select,
+[data-theme="light"] .form-select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+}
+
+/* Flèche du select en mode sombre */
+[data-theme="dark"] select,
+[data-theme="dark"] .form-select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+}
+
+/* Placeholder */
+.form-control::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Labels */
+label, .form-label {
+    color: var(--text-primary);
+}
+
+/* Textes */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.text-dark {
+    color: var(--text-primary) !important;
+}
+
+/* Alertes */
+.alert {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Boutons */
+.btn-light {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.btn-light:hover {
+    background-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--header-bg) !important;
+}
+
+.navbar-brand, .navbar-nav .nav-link {
+    color: var(--text-primary) !important;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: var(--sidebar-bg) !important;
+}
+
+.sidebar .nav-link {
+    color: var(--text-primary) !important;
+}
+
+/* Dropdown */
+.dropdown-menu {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.dropdown-item {
+    color: var(--text-primary);
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.dropdown-divider {
+    border-color: var(--border-color);
+}
+
+/* Badges */
+.badge-success {
+    background-color: #28a745;
+    color: #ffffff;
+}
+
+.badge-danger {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+/* Pagination */
+.page-link {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.page-link:hover {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Modal */
+.modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--border-color);
+}
+
+.close {
+    color: var(--text-primary);
+}
+
+/* List groups */
+.list-group-item {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* Progress bars */
+.progress {
+    background-color: var(--bg-secondary);
+}
+
+/* Cards spécifiques à votre application */
+.page-header h3 {
+    color: var(--text-primary) !important;
+}
+
+.content-wrapper {
+    background-color: var(--bg-primary) !important;
+}
+
+.bg-secondary {
+    background-color: var(--bg-primary) !important;
+}
+
+.bg-white {
+    background-color: var(--card-bg) !important;
+}
+
+/* Styles pour le tableau de bord */
+.stat-card {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.stat-label {
+    color: var(--text-muted);
+}
+
+.stat-num {
+    color: var(--text-primary);
+}
+
+/* ==================== */
+/* SIDEBAR BRAND FIX */
+/* ==================== */
+
+/* Application */
+.sidebar-brand-wrapper {
+    background-color: var(--sidebar-brand-bg) !important;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar-brand {
+    background-color: var(--sidebar-brand-bg) !important;
+}
+
+/* Forcer pour tous les états */
+.sidebar-brand-wrapper,
+.sidebar-brand-wrapper.fixed-top,
+.sidebar-brand-wrapper .sidebar-brand,
+.sidebar-brand-wrapper .sidebar-brand.brand-logo,
+.sidebar-brand-wrapper .sidebar-brand.brand-logo-mini {
+    background-color: var(--sidebar-brand-bg) !important;
+}
+
+/* ==================== */
+/* NAVBAR BRAND WRAPPER FIX (Mobile) */
+/* ==================== */
+
+/* Application pour la navbar-brand-wrapper */
+.navbar-brand-wrapper {
+    background-color: var(--navbar-brand-wrapper-bg) !important;
+    transition: background-color 0.3s ease;
+}
+
+.navbar-brand {
+    background-color: var(--navbar-brand-wrapper-bg) !important;
+}
+
+/* Forcer pour tous les états */
+.navbar-brand-wrapper,
+.navbar-brand-wrapper.d-flex,
+.navbar-brand-wrapper.d-lg-none,
+.navbar-brand-wrapper .navbar-brand,
+.navbar-brand-wrapper .navbar-brand.brand-logo-mini {
+    background-color: var(--navbar-brand-wrapper-bg) !important;
+}
+
+/* ==================== */
+/* DROPDOWNS FIX (Messages, Notifications, Profil) */
+/* ==================== */
+
+/* Dropdown menu principal */
+.dropdown-menu {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Header des dropdowns */
+.dropdown-menu h6,
+.dropdown-menu .p-3 {
+    color: var(--text-primary) !important;
+    background-color: var(--card-bg) !important;
+}
+
+/* Items des dropdowns */
+.dropdown-item {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Preview items dans les dropdowns */
+.preview-item {
+    background-color: var(--card-bg) !important;
+}
+
+.preview-item:hover {
+    background-color: var(--bg-secondary) !important;
+}
+
+.preview-subject {
+    color: var(--text-primary) !important;
+}
+
+/* Texte muted dans les dropdowns */
+.dropdown-menu .text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Divider */
+.dropdown-divider {
+    border-color: var(--border-color) !important;
+}
+
+/* Preview thumbnail icons */
+.preview-icon {
+    background-color: var(--bg-secondary) !important;
+}
+
+.preview-icon i {
+    color: var(--text-primary) !important;
+}
+
+/* Couleurs spécifiques pour les icônes */
+.preview-icon .text-primary {
+    color: #4e73df !important;
+}
+
+.preview-icon .text-success {
+    color: #1cc88a !important;
+}
+
+.preview-icon .text-warning {
+    color: #f6c23e !important;
+}
+
+.preview-icon .text-danger {
+    color: #e74a3b !important;
+}
+
+/* Badge bg-dark dans les dropdowns */
+.dropdown-menu .bg-dark {
+    background-color: var(--bg-secondary) !important;
+}
+
+/* Images dans les dropdowns */
+.preview-thumbnail img {
+    border: 1px solid var(--border-color);
+}
+
+/* Texte center dans dropdown */
+.dropdown-menu .text-center {
+    color: var(--text-muted) !important;
+}
+
+/* Navbar dropdown spécifique */
+.navbar-dropdown {
+    background-color: var(--card-bg) !important;
+}
+
+.navbar-dropdown .dropdown-item {
+    background-color: var(--card-bg) !important;
+}
+
+.navbar-dropdown .dropdown-item:hover {
+    background-color: var(--bg-secondary) !important;
+}
+
+/* Count indicator badges */
+.count-indicator .count {
+    background-color: var(--bg-secondary);
+}
+
+/* ==================== */
+/* PAGE PROFIL FIX */
+/* ==================== */
+
+/* Profile header */
+.profile-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    padding: 30px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+/* Info cards */
+.info-card {
+    background-color: var(--card-bg) !important;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+}
+
+.info-card h4 {
+    color: var(--text-primary) !important;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Info rows */
+.info-row {
+    display: flex;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.info-label {
+    width: 180px;
+    font-weight: 600;
+    color: var(--text-secondary) !important;
+}
+
+.info-value {
+    flex: 1;
+    color: var(--text-primary) !important;
+}
+
+/* Profile avatar */
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.profile-avatar i {
+    font-size: 70px;
+    color: #667eea;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Profile name */
+.profile-name {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.profile-name h3 {
+    margin: 0;
+    font-weight: 600;
+    color: white !important;
+}
+
+.profile-name p {
+    margin: 5px 0 0;
+    opacity: 0.9;
+    color: white !important;
+}
+
+/* Photo error */
+.photo-error {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Content wrapper pour la page profil */
+.content-wrapper.bg-light {
+    background-color: var(--bg-primary) !important;
+}
+
+/* Page header */
+.page-header h3.page-title {
+    color: var(--text-primary) !important;
+}
+
+/* ==================== */
+/* FOOTER FIX */
+/* ==================== */
+
+.footer {
+    background-color: var(--card-bg) !important;
+    border-top: 1px solid var(--border-color);
+    padding: 20px 0;
+    margin-top: 30px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer .text-muted {
+    color: var(--text-muted) !important;
+}
+
+.footer a {
+    color: var(--text-primary) !important;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: #667eea !important;
+    text-decoration: underline;
+}
+
+[data-theme="light"] .footer {
+    background-color: #ffffff !important;
+    border-top-color: #dee2e6 !important;
+}
+
+[data-theme="light"] .footer .text-muted {
+    color: #6c757d !important;
+}
+
+[data-theme="light"] .footer a {
+    color: #212529 !important;
+}
+
+[data-theme="dark"] .footer {
+    background-color: #111827 !important;
+    border-top-color: #404040 !important;
+}
+
+[data-theme="dark"] .footer .text-muted {
+    color: #999999 !important;
+}
+
+[data-theme="dark"] .footer a {
+    color: #ffffff !important;
+}

@@ -35,6 +35,13 @@
                                 <i class="mdi mdi-view-grid"></i>
                             </a>
                         </li>
+                         <!-- Bouton de thème (Dark/Light) - AJOUTÉ -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="themeToggleBtn" onclick="toggleTheme(); return false;">
+                                <i id="themeIcon" class="mdi mdi-weather-night"></i>
+                                <span id="themeText" class="d-none d-sm-inline"></span>
+                            </a>
+                        </li>
                         <li class="nav-item dropdown border-left">
                             <a class="nav-link count-indicator dropdown-toggle" id="messageDropdown" href="#"
                                 data-toggle="dropdown" aria-expanded="false">
@@ -190,3 +197,55 @@
                 </div>
             </nav>
             <!-- partial -->
+
+
+            <script>
+// Fonction pour le thème (Dark/Light) - AJOUTÉE
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    
+    // Mettre à jour l'icône et le texte
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    
+    if (newTheme === 'dark') {
+        themeIcon.className = 'mdi mdi-weather-sunny';
+        if (themeText) themeText.textContent = '';
+    } else {
+        themeIcon.className = 'mdi mdi-weather-night';
+        if (themeText) themeText.textContent = '';
+    }
+}
+
+// Initialiser le thème au chargement - AJOUTÉE
+(function initTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    
+    if (themeIcon) {
+        if (savedTheme === 'dark') {
+            themeIcon.className = 'mdi mdi-weather-sunny';
+            if (themeText) themeText.textContent = '';
+        } else {
+            themeIcon.className = 'mdi mdi-weather-night';
+            if (themeText) themeText.textContent = '';
+        }
+    }
+})();
+
+function logout() {
+    // Supprimer le token du localStorage
+    localStorage.removeItem('token');
+    // Supprimer le cookie si existant
+    document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    // Rediriger vers la page de login
+    window.location.href = '../index.php';
+}
+</script>

@@ -32,4 +32,6 @@
  <link rel="stylesheet" href="<?= base_url() ?>assets/css/style.css">
  <!-- End layout styles -->
  <link rel="shortcut icon" href="<?= base_url() ?>assets/images/favicon.png" />
+  <!-- Thème CSS dynamique -->
+    <link rel="stylesheet" href="<?= base_url() ?>assets/css/themes.css">
  

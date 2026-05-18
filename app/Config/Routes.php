@@ -32,12 +32,7 @@ $routes->group('dashboard', ['namespace' => 'App\Modules\dashboard\Controllers']
     // Routes pour les graphiques
     $routes->post('dessiner', 'Dashboard::dessinerGraphique');
     $routes->get('graphiques', 'Dashboard::graphiques');
-    
-    // Routes pour l'export
-    $routes->get('exporter_pdf/(:any)/(:any)', 'Dashboard::exporter_pdf/$1/$2');
-    $routes->get('exporter', 'Dashboard::exporter');
-    $routes->get('exporter_csv', 'Dashboard::exporter_csv');
-    
+   
     // Routes pour les pages dédiées
     $routes->get('dettes', 'Dashboard::dettes');
     $routes->get('credits', 'Dashboard::credits');
@@ -82,7 +77,7 @@ $routes->group('dashboard', ['namespace' => 'App\Modules\dashboard\Controllers']
       // gerer les liste de cotisation
       $routes->get('/', 'Credit::index');
       $routes->post('add', 'Credit::add');
-
+       $routes->get('verify-credit-interet', 'Credit::verifyCreditInteret');
    });
 
    $routes->group('creditListe', ['namespace' => 'App\Modules\transactions\Controllers'], function ($routes) {
@@ -126,6 +121,7 @@ $routes->group('dashboard', ['namespace' => 'App\Modules\dashboard\Controllers']
       $routes->post('liste', 'Amandes::liste');
       $routes->get('detailAmandes/(:num)', 'Amandes::detailAmandes/$1');
       $routes->post('payerAmandes/(:num)', 'Amandes::payerAmandes/$1');
+      $routes->post('getDataCards', 'Amandes::getSumAmandes');
 
    });
   

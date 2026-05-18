@@ -261,6 +261,7 @@ class Utilisateurs extends BaseController
             'DATE_ADHESION'     => $todays,
             'DATE_MODIFICATION'   => $todays,
             'REFERENCE_MEMBRE'  => $donne['reference'],
+            'MODIFIE_PAR'  => $id_user,
             'FAIT_PAR'          => $id_user,
             'STATUT_MEMBRES'    => 1
         ];

@@ -46,6 +46,20 @@ class Amandes extends BaseController
         $search = $this->request->getPost('search')['value'] ?? '';
 
         $coop_id = $this->session->get('coop_id');
+        $date1 = $this->request->getPost('date1');
+        $date2 = $this->request->getPost('date2');
+        $statut = $this->request->getPost('statut')?: 1;
+        
+        // print_r($statut);die();
+
+        $cond ='';
+
+        if (!empty($date1) && empty($date2)) {
+            $cond .= ' AND DATE_FORMAT(a.DATE_ACTION, "%Y-%m-%d") = \'' . $date1 . '\'';
+                    }
+        elseif (!empty($date1) && !empty($date2)) {
+            $cond .= ' AND DATE_FORMAT(a.DATE_ACTION, "%Y-%m-%d") >= \'' . $date1 . '\' AND DATE_FORMAT(a.DATE_ACTION, "%Y-%m-%d") <= \'' . $date2 . '\'';
+        }
 
         $baseQuery = "SELECT a.ID_AMANDE,SUM(a.MONTANT_A_PAYER) AS MONTANT_A_PAYER,SUM(a.MONTANT_PAYER) AS MONTANT_PAYER,SUM(a.MONTANT_RESTANT) AS MONTANT_RESTANT,
                 a.TYPE_AMANDE,a.IS_PAID,a.DATE_ACTION,m.ID_MEMBRES,m.NOM_MEMBRES,m.PRENOM_MEMBRES,c.DATE_CREDITE,co.DATE_COTISE,pr.DATE_REUNION
@@ -58,7 +72,7 @@ class Amandes extends BaseController
                 ON m.ID_MEMBRES = c.MEMBRE_ID 
                 OR m.ID_MEMBRES = co.MEMBRE_ID 
                 OR m.ID_MEMBRES = pr.MEMBRE_ID
-            WHERE a.STATUT_AMANDE = 1 AND m.COOPERATIVE_ID = '".$coop_id."'
+            WHERE a.TYPE_AMANDE = " . intval($statut) . " AND a.STATUT_AMANDE = 1 AND m.COOPERATIVE_ID = '".$coop_id."'". $cond ."
             GROUP BY m.ID_MEMBRES";
 
         $where = '';
@@ -285,6 +299,45 @@ class Amandes extends BaseController
             ]);
         }
     }
+
+   public function getSumAmandes()
+{
+    $coop_id = $this->session->get('coop_id');
+    $date1 = $this->request->getPost('date1'); // Récupérer la date du filtre
+    $date2 = $this->request->getPost('date2'); // Récupérer la date du filtre
+// print_r($date1);die();
+    $cond ='';
+
+        if (!empty($date1) && empty($date2)) {
+            $cond .= ' AND DATE_FORMAT(a.DATE_ACTION, "%Y-%m-%d") = \'' . $date1 . '\'';
+                    }
+        elseif (!empty($date1) && !empty($date2)) {
+            $cond .= ' AND DATE_FORMAT(a.DATE_ACTION, "%Y-%m-%d") >= \'' . $date1 . '\' AND DATE_FORMAT(a.DATE_ACTION, "%Y-%m-%d") <= \'' . $date2 . '\'';
+        }
+
+    // Amendes par type
+    $amendes = $this->globalModel->getRequeteOne("
+        SELECT 
+            IFNULL(SUM(CASE WHEN a.TYPE_AMANDE = 4 THEN a.MONTANT_A_PAYER END),0) AS amende_cotisation,
+            IFNULL(SUM(CASE WHEN a.TYPE_AMANDE = 3 THEN a.MONTANT_A_PAYER END),0) AS amende_interet,
+            IFNULL(SUM(CASE WHEN a.TYPE_AMANDE = 2 THEN a.MONTANT_A_PAYER END),0) AS amende_presence
+        FROM amande a
+        LEFT JOIN cotisations c ON c.ID_COTISATION = a.COTISATION_ID
+        LEFT JOIN presence_reunion p ON p.ID_REUNION = a.PRESENCE_ID
+        LEFT JOIN interets i ON i.ID_INTERET = a.INTERET_ID
+        LEFT JOIN credits cr ON cr.ID_CREDIT = i.CREDIT_ID
+        LEFT JOIN membres m ON m.ID_MEMBRES = COALESCE(c.MEMBRE_ID, p.MEMBRE_ID, cr.MEMBRE_ID)
+        WHERE m.COOPERATIVE_ID = '".$coop_id."'
+        ".$cond."
+    ");
+// print_r($amendes);die();
+    return $this->response->setJSON([
+        'amende_cotisation' => (float) $amendes['amende_cotisation'],
+        'amende_interet'    => (float) $amendes['amende_interet'],
+        'amende_presence'   => (float) $amendes['amende_presence'],
+        'total_amende'      => (float) ($amendes['amende_cotisation'] + $amendes['amende_interet'] + $amendes['amende_presence'])
+    ]);
+}
 
 }
 ?>

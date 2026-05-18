@@ -103,7 +103,7 @@
                                                     <label for="DATE_COTISE">Date de Cotisation<span
                                                             style="color:red;">*</span></label>
                                                     <input type="date" name="DATE_COTISE" id="DATE_COTISE"
-                                                        class="form-control" value="<?= date('Y-m-d')?>">
+                                                        class="form-control" value="<?= date('2026-04-17')?>">
                                                     <span id="error_DATE_COTISE" class="text-danger"></span>
                                                 </div>
                                             </div>

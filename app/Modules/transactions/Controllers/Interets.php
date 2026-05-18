@@ -53,7 +53,7 @@ class Interets extends BaseController
         JOIN credits c ON c.ID_CREDIT=i.CREDIT_ID
         JOIN membres m ON m.ID_MEMBRES=c.MEMBRE_ID
         JOIN membres u ON u.ID_MEMBRES=i.FAIT_PAR
-        WHERE m.COOPERATIVE_ID = '".$coop_id."' GROUP BY i.CREDIT_ID";
+        WHERE c.IS_REMBOURSSE='0' AND m.COOPERATIVE_ID = '".$coop_id."'  GROUP BY i.CREDIT_ID";
 
 
         $where = '';

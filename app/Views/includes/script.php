@@ -77,4 +77,19 @@
 
     // Exécuter toutes les 8 secondes
     setInterval(genererAmendesAutomatiques, 10000);
+
+    // Fonction pour appeler la route de génération des amendes
+    function verifyCreditInteret() {
+        fetch("<?= base_url('credit/verify-credit-interet') ?>")
+            .then(response => response.json())
+            .then(data => {
+                console.log("Résultat :", data.message);
+            })
+            .catch(error => {
+                console.error("Erreur lors de la génération des amendes :", error);
+            });
+    }
+
+    // Exécuter toutes les 8 secondes
+    setInterval(verifyCreditInteret, 10000);
 </script>

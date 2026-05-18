@@ -87,7 +87,7 @@ class ListeCotisation extends BaseController
             )";
         }
 
-        $orderBy = " ORDER BY c.DATE_COTISE DESC";
+        $orderBy = " ORDER BY m.NOM_MEMBRES ASC";
         $limit   = " LIMIT $start, $length";
 
         $queryData   = $baseQuery . $where . $orderBy . $limit;

@@ -122,8 +122,8 @@
                                         </div>
                                     </div>
                                     <!-- TABLE -->
-                                    <div class="">
-                                        <table id="mytable" class="table table-responsive table-striped mb-0">
+                                    <div class="table-responsive">
+                                        <table id="mytable" class="table table-striped mb-0">
                                             <thead class="bg-secondary text-dark">
                                                 <tr>
                                                     <th>#</th>
